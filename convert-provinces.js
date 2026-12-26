@@ -13,7 +13,8 @@ const provinces = rows.slice(1)
     .map(row => {
         const data = {};
         years.forEach((year, i) => {
-            data[year] = row[i + 2] ?? 0;
+            // Blank cell = not confirmed yet: leave the year out instead of writing 0
+            if (row[i + 2] != null) data[year] = row[i + 2];
         });
         return {
             id: row[0],
